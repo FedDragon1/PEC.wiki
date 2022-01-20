@@ -1,10 +1,12 @@
 # 概述
 ## 有哪些功能？
-在 `pec.util` 包内，有两个与 Midi 相关的工具
+在 `pec.util` 包内，有两个与 Midi 相关的工具，和一个用于整合文件的小帮手
 
 `MidiOut.java` 帮助从 Midi 文件读取音高与时间，自动生成所有用于地图的方块，或是导出为 Excel 进行精修后利用 `MidiIn.java` 生成最终的文件
 
 `MidiIn.java` 可以读取 Excel 然后根据文件的内容自动生成 `.mcunction` 文件
+
+`FileCombiner.java` 可以将所有在同时触发的 `.mcfunction` 文件用另一个文件调用，并将玩家向前传送一格
 
 ## 为什么要用 Excel?
 由于在制作特效音乐的时候，通常会根据音乐的结构使用多种不同的线与消失特效
@@ -12,6 +14,8 @@
 通过 Excel, 可以对每一条线进行精修，达到想要的效果，而重复的部分也可以直接拖拽拓展
 
 总的来说，要修改每条代码的一部分，所以单元格肯定是最佳选择 (￣_,￣ )
+
+---
 
 # Midi Out
 ## 构造器与生成对象
@@ -47,6 +51,8 @@ BASE：16 分音符对应的长度，比如 3 就是每 16 分音符在 x 轴上
 | 1 |PEN|.draw(84, 200, 9, "|EFFECT| ", | PER SIDE PARTICLE | ," | PARTICLE | "); |
 | 2 |PEN|.draw(85, 200, 11, "|EFFECT| ", | PER SIDE PARTICLE | ," | PARTICLE | "); |
 
+---
+
 # Midi In
 ## 构造器与生成对象
 ```
@@ -68,3 +74,10 @@ MidiIn mi = new MidiIn(PATH,
 3. `cast(String ExcelPath)`<br>
    读取 `.xlsx` 文件并转换成 `.mcfunction` 文件<br>
    ExcelPath：工作簿的路径
+
+---
+
+# File Combiner
+## 方法
+- `combine(int end, String path)`<br>
+静态方法，给定 x 坐标最大值和文件路径来整合文件
